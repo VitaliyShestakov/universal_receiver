@@ -1,0 +1,13 @@
+object OTISuReciever: TOTISuReciever
+  OldCreateOrder = False
+  DisplayName = 'OTISuReciever'
+  ServiceStartName = 'OTISuReciever'
+  OnExecute = ServiceExecute
+  Height = 150
+  Width = 215
+  object ADOQuery1: TADOQuery
+    Parameters = <>
+    Left = 96
+    Top = 80
+  end
+end

@@ -1,0 +1,31 @@
+//---------------------------------------------------------------------------
+
+#ifndef clsShugardH
+#define clsShugardH
+#include <vcl.h>
+#include <IdBaseComponent.hpp>
+#include <IdComponent.hpp>
+#include <IdCustomTCPServer.hpp>
+#include <IdTCPServer.hpp>
+//---------------------------------------------------------------------------
+class TShugard
+{
+private:        // User declarations
+	int
+		prefix       		//префикс, всегда должен быть 5
+		,receiverNumber		//номер приемника
+		,receiverLine		//номер входящей линии
+		,group				//группа или раздел
+		,zone;				//номер зоны
+	AnsiString
+		acc		            //номер абонента(аккаунт)
+		,eventType			//квалификатор события(1,3 или E,R)
+		,eventCode;			//
+	TIdTCPServer *IdTCPServer;
+	void __fastcall tcpReadString(TIdContext *);
+public:         // User declarations
+	TShugard(int);
+	void parceShugardString(AnsiString, int);
+};
+//---------------------------------------------------------------------------
+#endif

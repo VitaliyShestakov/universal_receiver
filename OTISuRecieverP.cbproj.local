@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<Transactions>
+    <Transaction>1899.12.30 00:00:00.000.121,D:\Work\develop\builder\universalReciever\Unit1.cpp=D:\Work\develop\builder\universalReciever\clsComSurgard.cpp</Transaction>
+    <Transaction>1899.12.30 00:00:00.000.668,D:\Work\develop\builder\universalReciever\Unit1.cpp=D:\Work\develop\builder\universalReciever\mLogger.cpp</Transaction>
+    <Transaction>1899.12.30 00:00:00.000.748,=D:\Work\develop\builder\universalReciever\Unit2.cpp</Transaction>
+    <Transaction>1899.12.30 00:00:00.000.668,D:\Work\develop\builder\universalReciever\Unit1.dfm=D:\Work\develop\builder\universalReciever\mLogger.dfm</Transaction>
+    <Transaction>1899.12.30 00:00:00.000.715,=D:\Work\develop\builder\universalReciever\Unit1.cpp</Transaction>
+    <Transaction>1899.12.30 00:00:00.000.496,=D:\Work\develop\builder\universalReciever\Unit1.cpp</Transaction>
+    <Transaction>1899.12.30 00:00:00.000.794,C:\Users\artem.OTIS\Documents\Embarcadero\Studio\Projects\Unit1.dfm=D:\Work\develop\builder\universalReciever\mainService.dfm</Transaction>
+    <Transaction>1899.12.30 00:00:00.000.126,D:\Work\develop\builder\universalReciever\Unit1.cpp=D:\Work\develop\builder\universalReciever\clsShugard.cpp</Transaction>
+    <Transaction>1899.12.30 00:00:00.000.436,=D:\Work\develop\builder\universalReciever\Unit1.cpp</Transaction>
+    <Transaction>1899.12.30 00:00:00.000.121,D:\Work\develop\builder\universalReciever\Unit1.h=D:\Work\develop\builder\universalReciever\clsComSurgard.h</Transaction>
+    <Transaction>1899.12.30 00:00:00.000.126,D:\Work\develop\builder\universalReciever\Unit1.h=D:\Work\develop\builder\universalReciever\clsShugard.h</Transaction>
+    <Transaction>1899.12.30 00:00:00.000.794,C:\Users\artem.OTIS\Documents\Embarcadero\Studio\Projects\Unit1.cpp=D:\Work\develop\builder\universalReciever\mainService.cpp</Transaction>
+    <Transaction>1899.12.30 00:00:00.000.570,=C:\Users\artem.OTIS\Documents\Embarcadero\Studio\Projects\Unit1.cpp</Transaction>
+    <Transaction>1899.12.30 00:00:00.000.668,D:\Work\develop\builder\universalReciever\Unit1.h=D:\Work\develop\builder\universalReciever\mLogger.h</Transaction>
+    <Transaction>1899.12.30 00:00:00.000.794,C:\Users\artem.OTIS\Documents\Embarcadero\Studio\Projects\Unit1.h=D:\Work\develop\builder\universalReciever\mainService.h</Transaction>
+    <Transaction>1899.12.30 00:00:00.000.170,C:\Users\artem.OTIS\Documents\Embarcadero\Studio\Projects\Project2.cbproj=D:\Work\develop\builder\universalReciever\OTISuRecieverP.cbproj</Transaction>
+    <Transaction>1899.12.30 00:00:00.000.911,C:\Users\artem.OTIS\Documents\Embarcadero\Studio\Projects\Project2PCH1.h=D:\Work\develop\builder\universalReciever\OTISuRecieverPCH1.h</Transaction>
+    <Transaction>1899.12.30 00:00:00.000.534,=C:\Users\artem.OTIS\Documents\Embarcadero\Studio\Projects\Project2PCH1.h</Transaction>
+  </Transactions>
+</BorlandProject>

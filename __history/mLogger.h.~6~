@@ -1,0 +1,23 @@
+//---------------------------------------------------------------------------
+
+#ifndef mLoggerH
+#define mLoggerH
+//---------------------------------------------------------------------------
+#include <SysUtils.hpp>
+#include <stdio.h>
+//---------------------------------------------------------------------------
+class TDataModule1 : public TDataModule
+{
+__published:	// IDE-managed Components
+private:	// User declarations
+	UnicodeString LogFile;	// Файл для логирования
+	FILE *logFile;			// Дескриптор файла
+	unsigned char LogLevel;	// Уровень логирования
+public:		// User declarations
+	__fastcall TDataModule1(TComponent* Owner);
+	void SaveLog(UnicodeString, unsigned char);
+};
+//---------------------------------------------------------------------------
+extern PACKAGE TDataModule1 *DataModule1;
+//---------------------------------------------------------------------------
+#endif

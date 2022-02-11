@@ -1,0 +1,7 @@
+object OTISuReciever: TOTISuReciever
+  OldCreateOrder = False
+  DisplayName = 'OTISuReciever'
+  ServiceStartName = 'OTISuReciever'
+  Height = 150
+  Width = 215
+end

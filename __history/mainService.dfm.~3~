@@ -1,0 +1,14 @@
+object OTISuReciever: TOTISuReciever
+  OldCreateOrder = False
+  DisplayName = 'OTISuReciever'
+  ServiceStartName = 'OTISuReciever'
+  OnExecute = ServiceExecute
+  Height = 150
+  Width = 215
+  object IdTCPServer1: TIdTCPServer
+    Bindings = <>
+    DefaultPort = 0
+    Left = 152
+    Top = 72
+  end
+end

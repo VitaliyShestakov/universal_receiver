@@ -1,0 +1,144 @@
+//---------------------------------------------------------------------------
+
+#pragma hdrstop
+
+#include "clsShugard.h"
+#include "mLogger.h"
+
+//---------------------------------------------------------------------------
+#pragma package(smart_init)
+//---------------------------------------------------------------------------
+TShugard::TShugard(int p, int o, int a, UnicodeString prov)
+{
+	IdTCPServer = new TIdTCPServer();
+	IdTCPServer->OnExecute = this->tcpReadString;
+	IdTCPServer->DefaultPort = p;
+	IdTCPServer->Active = true;
+	base_offset = o;
+	if(a == 0)
+		a = 4;
+	account_digits = a;
+
+	prefix = 0;
+	receiverNumber = 0;
+	receiverLine = 0;
+	acc = 0;
+	group = 0;
+	zone = 0;
+	eventType = "";
+	eventCode = "";
+	provider = prov;
+}
+//---------------------------------------------------------------------------
+TShugard::~TShugard(void)
+{
+	IdTCPServer->Active = false;
+	IdTCPServer->Free();
+}
+//---------------------------------------------------------------------------
+int TShugard::parceShugardString(AnsiString Str)
+{
+	AnsiString STRLog;
+
+	prefix = 0;
+	receiverNumber = 0;
+	receiverLine = 0;
+	acc = "";
+	group = 0;
+	zone = 0;
+	eventType = "";
+	eventCode = "";
+
+	DataModule1->SaveLog("Поступила строка "+Str, 3);
+	prefix = Str.SubString(1, 1).ToInt();
+	receiverNumber = Str.SubString(2, 2).ToInt();
+	receiverLine = Str.SubString(4, 1).ToInt();
+	//space = Str.SubString(5, 1).ToInt();//пробел
+	//18 или 98 = Str.SubString(6, 2).ToInt();
+	acc = Str.SubString(8, account_digits);// account_digits по умолчанию 4 цифры
+	DataModule1->SaveLog("Result=" + acc,3);
+	eventType = Str.SubString(8 + account_digits, 1);
+	eventCode = Str.SubString(8 + account_digits + 1, 3);
+	group = Str.SubString(12 + account_digits, 2).ToInt(); // index = 7 + account_digits + 1 + 3
+	zone = Str.SubString(14 + account_digits, 3).ToInt(); // index = 7 + account_digits + 1 + 3 +2
+	DataModule1->SaveLog("Строка обработана",3);
+	STRLog = "Распарсили: Type=" + eventType + " Code=" + eventCode + " Accaunt=" + acc;
+	DataModule1->SaveLog(STRLog, 3);
+	if (prefix == 5 && eventType != "" && eventCode != "" && acc != ""){
+		DataModule1->SaveLog("Даем разрешение на запись в БД",3);
+		return 1;
+	}
+	DataModule1->SaveLog("Запись в БД запреена",3);
+	STRLog = "Распарсили: StartChar = "+ AnsiString(prefix) +" Type=" + eventType + " Code=" + eventCode + " Accaunt=" + acc;
+	DataModule1->SaveLog(STRLog, 3);
+	return 0;
+}
+//---------------------------------------------------------------------------
+void __fastcall TShugard::tcpReadString(TIdContext *AContext)
+{
+	unsigned char ch, ack = 0x06, nuk = 0x15;
+	AnsiString Str;
+	DataModule1->SaveLog("Начало приема данных", 3);
+	try{
+		ch = AContext->Connection->IOHandler->ReadByte();
+		//if(ch == 0x35){
+
+			while (ch != 0x14){
+				Str = Str + AnsiString((char)ch);
+				ch = AContext->Connection->IOHandler->ReadByte();
+			}
+			if(Str != "1011           @    "){
+				if (Str.Length() >= 20){
+					if(parceShugardString(Str)){
+						AContext->Connection->IOHandler->Write(ack);
+						DataModule1->SaveLog("Дали ответ приемнику", 3);
+						CoInitialize(NULL);
+						DataModule1->SaveLog("Синхронизируемся", 3);
+						TADOStoredProc *ASP;
+						DataModule1->SaveLog("Создаем объект доступа к БД", 3);
+						ASP = new TADOStoredProc(NULL);
+						DataModule1->SaveLog("Инициализировали объект доступа к БД", 3);
+						ASP->ProcedureName = "receiver.p_newEventSurGard;1";
+						//ASP->ConnectionString = "Provider=SQLOLEDB.1;Password=CegthVtufGfhjkm;Persist Security Info=True;User ID=artem;Initial Catalog=SOURCES;Data Source=192.168.3.153\\test";
+						ASP->ConnectionString = DataModule1->ConStr;
+						DataModule1->SaveLog("Сформировали строку подключения", 3);
+						//ASP->Connection->Connected = true;
+						DataModule1->SaveLog("Подключились к БД", 3);
+						//ASP->ConnectionString = ConnString;
+                        DataModule1->SaveLog("Подготовка данных для записи в БД", 3);
+						ASP->Parameters->Clear();
+						ASP->Parameters->CreateParameter(WideString("unit"), ftInteger, pdInput, AnsiString(base_offset+acc.ToInt()).Length(), OleVariant(AnsiString(base_offset+acc.ToInt())));
+						ASP->Parameters->CreateParameter(WideString("event"), ftString, pdInput, (eventType+eventCode).Length(), OleVariant(eventType+eventCode));
+						ASP->Parameters->CreateParameter(WideString("group"), ftSmallint, pdInput, AnsiString(group).Length(), OleVariant(group));
+						ASP->Parameters->CreateParameter(WideString("zone"), ftSmallint, pdInput, AnsiString(zone).Length(), OleVariant(zone));
+						ASP->Parameters->CreateParameter(WideString("provider"), ftString, pdInput, AnsiString("Eldes").Length(), OleVariant("Eldes"));
+						ASP->Parameters->CreateParameter(WideString("receiver"), ftSmallint, pdInput, AnsiString(receiverNumber).Length(), OleVariant(receiverNumber));
+						ASP->Parameters->CreateParameter(WideString("line"), ftSmallint, pdInput, AnsiString(receiverLine).Length(), OleVariant(receiverLine));
+                        DataModule1->SaveLog("Пишем в БД", 3);
+						ASP->ExecProc();
+						DataModule1->SaveLog("Записали в БД", 3);
+						ASP->Free();
+						DataModule1->SaveLog("Удаляем компонент", 3);
+						CoUninitialize();
+					}
+					else{
+						DataModule1->SaveLog("Не верная строка "+Str, 3);
+						AContext->Connection->IOHandler->Write(nuk);
+					}
+				}
+				else{
+					DataModule1->SaveLog("Не верная длина строки "+Str, 3);
+					AContext->Connection->IOHandler->Write(nuk);
+				}
+			}
+			else
+				AContext->Connection->IOHandler->Write(ack);
+
+		//}
+	}
+	catch(Exception *ex){
+		DataModule1->SaveLog("Ошибка: " + ex->ToString(), 1);
+		AContext->Connection->IOHandler->Write(nuk);
+	}
+
+}
